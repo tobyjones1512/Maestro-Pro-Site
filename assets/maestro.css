@@ -360,3 +360,12 @@ a.get:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(246,168,40,.3
 .gs__r{margin-top:14px}.gs__r:empty{display:none}
 .gs__r:not(:empty){margin-bottom:2.2rem}
 .gs__r[data-none]{border:0;padding:6px;color:var(--fg2)}
+
+/* Cookie notice: dismissable floating box */
+.cookie-note{position:fixed;z-index:50;right:16px;bottom:16px;left:16px;max-width:420px;margin-left:auto;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:14px;background:var(--walnut-2);color:var(--cream);border:1px solid var(--rule);box-shadow:0 12px 36px rgb(0 0 0 / .45);font-size:.9rem;line-height:1.45}
+.cookie-note p{margin:0}
+.cookie-note a{color:var(--amber)}
+.cookie-note button{align-self:flex-end;cursor:pointer;font:inherit;font-weight:700;padding:8px 18px;border:0;border-radius:999px;background:var(--amber);color:var(--walnut)}
+.cookie-note button:hover{background:#FFB840}
+/* Space between the "Created by" card and the footer line */
+.made-in{margin-bottom:clamp(40px,6vw,72px)}
