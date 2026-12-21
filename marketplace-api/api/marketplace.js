@@ -943,6 +943,21 @@ async function buyerVerify(req, res) {
   res.status(200).json({ key: `${b.id}.${secret}`, email: em });
 }
 
+/** A buyer deletes their own account (App Store guideline 5.1.1(v)). The account, its sign-in keys and the list of orders by email go.
+ *  The orders themselves are kept, as tax and refund law requires, and each one still downloads from its receipt link. */
+async function buyerDelete(req, res) {
+  if (req.method !== "POST") return fail(res, 405, "Method not allowed.");
+  const b = await buyerWho(req);
+  if (!b) return fail(res, 401, "Not signed in.");
+  try {
+    const { del } = await import("@vercel/blob");
+    await del([BUYER(b.id), ORDERS_OF(b.email)]);
+  } catch { return fail(res, 500, "The account couldn't be deleted. Try again, or email " + SUPPORT + "."); }
+  await sendMail({ to: b.email, idem: `mp-buyer-deleted-${b.id}-${Date.now()}`, subject: "Your Maestro Pro buyer account is deleted",
+    mail: buildEmail({ name: "there", label: "Buyer account", reply: `Your Maestro Pro buyer account has been deleted, as you asked, and every device is signed out.\n\nWe keep the records of your orders for as long as tax and refund law requires. The download link in each receipt still works.\n\nIf you didn't delete your account, email ${SUPPORT}.` }) }).catch(() => {});
+  res.status(200).json({ ok: true });
+}
+
 /** Every paid (or refunded) order an email has, newest first, with unpaid ones brought up to date. */
 async function ordersOf(email) {
   const out = [];
@@ -1323,7 +1338,7 @@ async function mailReply(req, res) {
   res.status(200).json({ ok: true, id: result && result.id });
 }
 
-const routes = { "admin-email": adminEmail, "mail-inbound": mailInbound, "mail-list": mailList, "mail-message": mailMessage, "mail-markread": mailMarkRead, "mail-delete": mailDelete, "mail-reply": mailReply, reactivate, "close-account": closeAccount, "apple-pay-session": applePaySession, "seller-code": sellerCode, "seller-verify": sellerVerify, "tax-report": taxReport, "dispute-appeal": disputeAppeal, "dispute-appeal-info": disputeAppealInfo, "dispute-appeal-decide": disputeAppealDecide, release, "dispute-list": disputeList, item, preview, remove, "signin-verify": signinVerify, "dispute-file": disputeFile, "dispute-respond": disputeRespond, "dispute-decide": disputeDecide, edit, appeal, escalation, "evidence-file": evidenceFile, "buyer-code": buyerCode, "buyer-verify": buyerVerify, "buyer-purchases": buyerPurchases, refund, list, guidelines: guidelinesInfo, buy, webhook, order, download, signup, "fee-webhook": feeWebhook, "fee-retry": feeRetry, "fee-pay": feePay, signin, "connect-start": connectStart, callback, merchant, withdraw, upload, publish, sweep: sweepRoute };
+const routes = { "admin-email": adminEmail, "mail-inbound": mailInbound, "mail-list": mailList, "mail-message": mailMessage, "mail-markread": mailMarkRead, "mail-delete": mailDelete, "mail-reply": mailReply, reactivate, "close-account": closeAccount, "apple-pay-session": applePaySession, "seller-code": sellerCode, "seller-verify": sellerVerify, "tax-report": taxReport, "dispute-appeal": disputeAppeal, "dispute-appeal-info": disputeAppealInfo, "dispute-appeal-decide": disputeAppealDecide, release, "dispute-list": disputeList, item, preview, remove, "signin-verify": signinVerify, "dispute-file": disputeFile, "dispute-respond": disputeRespond, "dispute-decide": disputeDecide, edit, appeal, escalation, "evidence-file": evidenceFile, "buyer-code": buyerCode, "buyer-verify": buyerVerify, "buyer-purchases": buyerPurchases, "buyer-delete": buyerDelete, refund, list, guidelines: guidelinesInfo, buy, webhook, order, download, signup, "fee-webhook": feeWebhook, "fee-retry": feeRetry, "fee-pay": feePay, signin, "connect-start": connectStart, callback, merchant, withdraw, upload, publish, sweep: sweepRoute };
 export default async function handler(req, res) {
   if (cors(req, res)) return;
   const fn = routes[req.query?.fn];
