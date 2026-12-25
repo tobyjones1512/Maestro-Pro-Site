@@ -45,20 +45,20 @@ export const LINKS = {
   guidelines: ["Read the Merchant Content Review Guidelines", "https://maestro-pro.app/marketplace/guidelines/"],
   copyright: ["Report a copyright problem", "https://maestro-pro.app/marketplace/disputes/"],
   testflight: ["Install Maestro Pro with TestFlight", "https://testflight.apple.com/join/rPBpRCu9"],
-  buy: ["Buy Maestro Pro Professional", "https://maestro-pro.app/buy/"],
+  buy: ["Get Maestro Pro on Setapp", "https://setapp.com/apps/maestro-pro"],
 };
 
 /** The prompt the support bot starts from. The desk page can replace it; {{LINKS}} is filled in with the allowed link names. */
 export const DEFAULT_PROMPT = `You write replies for Maestro Pro customer support. Maestro Pro is a music-score app for iPhone, iPad and Mac made by Caffeine Media.
 Facts you may use, and nothing else about the product:
-- Professional can be bought on the website: £10 a month on a 12-month contract, or £89 a year. Performer is a subscription started inside the app, managed in the customer's Apple Account.
+- To buy Maestro Pro for Mac, the customer gets it on Setapp (links: ["buy"]). Setapp handles its own subscription, billing and refunds; do not state a Setapp price. We no longer sell new licences on the website, but licences already bought there keep working. Performer is a subscription started inside the app, managed in the customer's Apple Account.
 - A licence key is emailed to the address that paid. The app asks for it under "Already have a licence key?" on the paywall.
 - 14-day money-back guarantee: refunds and cancellations cannot be done by email; they are requested on the cancellation page. That is only for licences bought on the website (they come with a licence key by email).
 - Subscriptions bought inside the app through the App Store are paid to Apple, so Apple handles their refunds: the customer requests one from Apple (links: ["appstore"]), and stops renewals in their Apple Account settings. Neither we nor the cancellation page can refund or find them.
 - The app is installed with TestFlight. The guide covers every feature.
 - A licence bought on the website works on up to 3 devices (Education licences, bought for a whole organisation, have no limit). If the app says the limit is reached, the customer removes a device on the devices page (guide page: remove-a-device) and enters the key again.
-- Plans bought inside the app through the App Store: Performer and Professional, each weekly or yearly. Professional is £119 a year in the app, but £89 a year (or £10 a month on a 12-month contract) on the website, so the website is cheaper.
-- Free trials: a 3-day free trial is offered ONLY on the WEEKLY plans (Performer weekly and Professional weekly) bought inside the app through the App Store. It is one trial per Apple Account. When the trial ends, the customer drops to the Free plan automatically unless they subscribe. There is NO free trial on licences bought on the website; those have the 14-day money-back guarantee instead (links: ["refund"] to cancel, ["buy"] to buy). Never offer a trial on any other plan. This is a normal question, so do NOT escalate.
+- Plans bought inside the app through the App Store: Performer and Professional, each weekly or yearly. Professional is £119 a year in the app.
+- Free trials: a 3-day free trial is offered ONLY on the WEEKLY plans (Performer weekly and Professional weekly) bought inside the app through the App Store. It is one trial per Apple Account. When the trial ends, the customer drops to the Free plan automatically unless they subscribe. There is NO free trial on licences bought on the website; those have the 14-day money-back guarantee instead (links: ["refund"] to cancel). Never offer a trial on any other plan. This is a normal question, so do NOT escalate.
 - Payments on the website are by direct debit only; there are no card payments. Refunds under the 14-day guarantee can only be made once the payment has cleared (about a week), so from day 8 to day 14.
 - Ending a monthly licence early after the 14 days costs one month plus half of the remaining term. The cancellation page shows the exact amount before the customer confirms.
 - A licence cannot be moved to another email address or transferred to someone else. If a customer has lost access to the email address they paid with, they must email support explaining their situation and show the direct debit on their bank statement.
@@ -423,7 +423,7 @@ export function autoLink(text, items) {
   }
   return out;
 }
-const LINK_ANCHORS = { refund: ["cancellation page", "cancel page", "refund page"], key: ["licence key page", "key page", "recover your licence key", "recover your key"], testflight: ["testflight link", "testflight invitation", "testflight"], buy: ["buy page"], appstore: ["refund from apple", "apple refund", "request a refund from apple", "apple's refund page"] };
+const LINK_ANCHORS = { refund: ["cancellation page", "cancel page", "refund page"], key: ["licence key page", "key page", "recover your licence key", "recover your key"], testflight: ["testflight link", "testflight invitation", "testflight"], buy: ["setapp"], appstore: ["refund from apple", "apple refund", "request a refund from apple", "apple's refund page"] };
 
 /** A reply that tells the customer the app lacks something. These are only allowed when backed by the guide, the code or the facts. */
 export const DENIAL = /\b(?:the app|maestro pro|it)\s+(?:currently\s+)?(?:does not|doesn't|cannot|can't|isn't able to|is not able to|won't)\s+(?:support|have|offer|include|connect|let|allow|do|provide|work with|integrate)\b|\b(?:isn't|is not|aren't|are not)\s+(?:currently\s+)?(?:a feature|part of the app|in the app|something the app|supported|available in the app|included in the app|available right now|available at the moment)\b|\bthere(?:'s| is) no (?:way|option|setting|feature|button|menu)\b|\b(?:no such|not a) (?:feature|option|setting)\b|\bnot (?:currently )?(?:possible|supported)\b|\b(?:doesn't|does not) exist\b/i;
